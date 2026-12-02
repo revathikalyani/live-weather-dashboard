@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weatherly - Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">☀</span>
+      <span>Weatherly</span>
+    </div>
+    <span class="live-label">● LIVE WEATHER</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+      <h1>Weather Dashboard</h1>
+      <p class="subtitle">
+        Discover the weather conditions in any city around the world.
+      </p>
+    </section>
+
+    <form id="form" class="search-form">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          id="city"
+          placeholder="Search for a city..."
+          autocomplete="off"
+          aria-label="Enter city name"
+        />
+      </div>
+      <button type="submit" id="searchBtn">Search</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">
+      Search for a city to see its weather.
+    </p>
+
+    <section id="weatherContent" class="weather-content" hidden>
+      <div class="current-card">
+        <div class="current-top">
+          <div>
+            <p class="card-label">CURRENT WEATHER</p>
+            <h2 id="cityName">City</h2>
+            <p id="countryName" class="country"></p>
+            <p id="currentDate" class="date"></p>
+          </div>
+          <div class="weather-icon" id="currentIcon">☀️</div>
+        </div>
+
+        <div class="temperature-area">
+          <h3><span id="temperature">--</span><span>°C</span></h3>
+          <p id="weatherDescription">Weather condition</p>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail">
+            <span>🌡️</span>
+            <div>
+              <small>Feels Like</small>
+              <strong id="feelsLike">--°C</strong>
+            </div>
+          </div>
+          <div class="detail">
+            <span>💧</span>
+            <div>
+              <small>Humidity</small>
+              <strong id="humidity">--%</strong>
+            </div>
+          </div>
+          <div class="detail">
+            <span>💨</span>
+            <div>
+              <small>Wind Speed</small>
+              <strong id="windSpeed">-- km/h</strong>
+            </div>
+          </div>
+          <div class="detail">
+            <span>🌧️</span>
+            <div>
+              <small>Precipitation</small>
+              <strong id="precipitation">-- mm</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div>
+            <p class="card-label">PLAN AHEAD</p>
+            <h2>5-Day Forecast</h2>
+          </div>
+          <span class="forecast-tag">NEXT 5 DAYS</span>
+        </div>
+
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <footer>
+      <p>Weatherly © 2026 | Powered by Open-Meteo API</p>
+      <p>Weather updates made simple.</p>
+    </footer>
+  </main>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
